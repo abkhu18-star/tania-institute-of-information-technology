@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Tania Institute of Information Technology - Mathauli Bazar, Kushinagar</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:Arial,sans-serif;font-size:13px;background:#fff;color:#333;}
+
+/* ====== POPUP ====== */
+#popup-overlay{
+  position:fixed;inset:0;background:rgba(0,0,0,0.75);
+  z-index:9999;display:flex;align-items:center;justify-content:center;
+}
+#popup-box{
+  background:#fff;border:4px solid #8B0000;border-radius:6px;
+  max-width:460px;width:92%;text-align:center;padding:0;overflow:hidden;position:relative;
+}
+#popup-box .pop-header{
+  background:#8B0000;color:#fff;padding:14px 16px;font-size:17px;font-weight:bold;
+  font-family:Georgia,serif;letter-spacing:1px;
+}
+#popup-box .pop-body{padding:20px 24px 16px;}
+#popup-box .pop-logo{
+  width:90px;height:90px;border-radius:50%;background:linear-gradient(135deg,#8B0000,#cc0000);
+  margin:0 auto 12px;display:flex;align-items:center;justify-content:center;
+  font-size:32px;font-weight:900;color:#FFD700;font-family:Georgia,serif;border:3px solid #FFD700;
+}
+#popup-box h2{color:#8B0000;font-size:16px;font-family:Georgia,serif;margin-bottom:6px;}
+#popup-box p{font-size:12px;color:#555;line-height:1.7;margin-bottom:14px;}
+#popup-box table{width:100%;border-collapse:collapse;font-size:12px;margin-bottom:14px;}
+#popup-box table td{padding:5px 8px;border:1px solid #ddd;text-align:left;}
+#popup-box table td:first-child{background:#f5f5f5;font-weight:bold;color:#8B0000;width:40%;}
+#close-btn{
+  position:absolute;top:8px;right:12px;font-size:22px;
+  cursor:pointer;color:#FFD700;font-weight:bold;line-height:1;
+}
+#close-btn:hover{color:#fff;}
+.pop-btn{
+  background:#8B0000;color:#fff;border:none;padding:9px 28px;border-radius:4px;
+  font-size:13px;font-weight:bold;cursor:pointer;margin-bottom:8px;
+}
+.pop-btn:hover{background:#a00000;}
+
+/* ====== MARQUEE TOP ====== */
+.marquee-top{
+  background:#8B0000;color:#FFD700;font-size:12px;font-weight:bold;
+  padding:5px 0;overflow:hidden;white-space:nowrap;
+}
+.marquee-top span{
+  display:inline-block;padding-left:100%;
+  animation:mq 35s linear infinite;
+}
+@keyframes mq{0%{transform:translateX(0)}100%{transform:translateX(-100%)}}
+
+/* ====== HEADER ====== */
+.header{
+  background:linear-gradient(180deg,#8B0000 0%,#a00000 40%,#6b0000 100%);
+  padding:10px 14px;display:flex;align-items:center;gap:14px;
+  border-bottom:4px solid #FFD700;
+}
+.header-logo{
+  width:95px;height:95px;border-radius:50%;
+  background:#fff;border:4px solid #FFD700;
+  display:flex;flex-direction:column;align-items:center;
+  justify-content:center;flex-shrink:0;
+  box-shadow:0 0 12px rgba(0,0,0,0.5);
+}
+.header-logo span.abbr{
+  font-size:22px;font-weight:900;color:#8B0000;
+  font-family:Georgia,serif;line-height:1;
+}
+.header-logo span.full{
+  font-size:7px;color:#8B0000;font-weight:bold;text-align:center;
+  padding:0 4px;line-height:1.3;margin-top:2px;
+}
+.header-center{flex:1;color:#fff;}
+.header-center h1{
+  font-family:Georgia,serif;font-size:27px;font-weight:900;
+  text-shadow:2px 2px 6px rgba(0,0,0,0.6);letter-spacing:0.5px;
+  line-height:1.2;color:#FFD700;
+}
+.header-center h1 em{font-style:normal;color:#fff;}
+.header-center .sub{
+  font-size:13px;color:#ffcccc;margin-top:4px;font-weight:bold;
+}
+.header-center .tag{
+  font-size:11px;color:#FFD700;letter-spacing:2px;
+  text-transform:uppercase;margin-top:5px;
+}
+.header-right{
+  text-align:right;color:#fff;font-size:11.5px;line-height:2;
+  background:rgba(0,0,0,0.25);padding:10px 14px;border-radius:6px;border-left:3px solid #FFD700;
+}
+.header-right strong{color:#FFD700;font-size:12px;}
+.header-right a{color:#ffcccc;text-decoration:none;}
+.header-right a:hover{color:#FFD700;}
+
+/* ====== NAV ====== */
+nav{background:#6b0000;border-top:2px solid #FFD700;border-bottom:2px solid #FFD700;position:relative;z-index:500;}
+nav ul{list-style:none;display:flex;flex-wrap:wrap;}
+nav>ul>li>a{
+  display:block;color:#fff;text-decoration:none;
+  padding:11px 13px;font-size:12.5px;font-weight:bold;
+  border-right:1px solid rgba(255,255,255,0.15);
+  transition:background .2s;
+}
+nav>ul>li:hover>a,nav>ul>li>a:hover{background:#FFD700;color:#6b0000;}
+nav ul li{position:relative;}
+nav ul li ul{
+  display:none;position:absolute;top:100%;left:0;
+  background:#7a0000;min-width:195px;z-index:600;
+  border-top:2px solid #FFD700;box-shadow:0 4px 14px rgba(0,0,0,0.4);
+}
+nav ul li:hover>ul{display:block;}
+nav ul li ul li a{
+  display:block;padding:8px 14px;color:#fff;text-decoration:none;
+  font-size:12px;font-weight:normal;
+  border-bottom:1px solid rgba(255,255,255,0.08);
+  transition:background .2s;
+}
+nav ul li ul li a:hover{background:#FFD700;color:#6b0000;}
+
+/* ====== BODY WRAPPER ====== */
+.body-wrap{display:flex;gap:0;border-top:1px solid #ddd;}
+
+/* ====== LEFT PANEL ====== */
+.left-panel{
+  width:175px;flex-shrink:0;border-right:1px solid #ccc;
+  background:#f9f9f9;
+}
+.lp-section{border-bottom:1px solid #ddd;padding:8px;}
+.lp-section .lp-head{
+  background:#8B0000;color:#FFD700;font-size:11px;
+  font-weight:bold;text-transform:uppercase;letter-spacing:0.5px;
+  padding:5px 8px;margin-bottom:7px;text-align:center;
+}
+.notice-box{max-height:195px;overflow-y:auto;}
+.notice-box ul{list-style:none;}
+.notice-box ul li{
+  font-size:11px;color:#444;padding:5px 4px;
+  border-bottom:1px dashed #ddd;line-height:1.5;
+}
+.notice-box ul li::before{content:"» ";color:#8B0000;font-weight:bold;}
+.view-all-btn{
+  display:block;text-align:center;background:#8B0000;color:#FFD700;
+  font-size:11px;font-weight:bold;padding:4px;text-decoration:none;
+  margin-top:6px;
+}
+.view-all-btn:hover{background:#a00000;}
+
+.quick-btn{
+  display:block;width:100%;background:#8B0000;color:#fff;
+  border:none;padding:7px 8px;font-size:11px;font-weight:bold;
+  text-align:left;cursor:pointer;margin-bottom:4px;text-decoration:none;
+  border-radius:2px;transition:background .2s;
+}
+.quick-btn:hover{background:#FFD700;color:#6b0000;}
+.quick-btn::before{content:"▶ ";}
+
+.contact-box{font-size:11px;color:#333;line-height:2;}
+.contact-box strong{color:#8B0000;}
+.contact-box a{color:#8B0000;text-decoration:none;}
+.contact-box a:hover{text-decoration:underline;}
+
+/* ====== CENTER ====== */
+.center-panel{flex:1;min-width:0;}
+
+/* Slideshow */
+.slideshow{position:relative;width:100%;height:290px;overflow:hidden;background:#000;}
+.slides-wrap{display:flex;height:100%;transition:transform 0.8s ease;}
+.slide{min-width:100%;height:100%;position:relative;overflow:hidden;}
+.slide-inner{
+  width:100%;height:100%;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;text-align:center;padding:24px;
+}
+.s1{background:linear-gradient(135deg,#8B0000 0%,#cc0000 50%,#8B0000 100%);}
+.s2{background:linear-gradient(135deg,#1a3a6b 0%,#1e4d8c 50%,#1a3a6b 100%);}
+.s3{background:linear-gradient(135deg,#1b5e20 0%,#2e7d32 50%,#1b5e20 100%);}
+.s4{background:linear-gradient(135deg,#4a148c 0%,#6a1b9a 50%,#4a148c 100%);}
+.s5{background:linear-gradient(135deg,#e65100 0%,#f57c00 50%,#e65100 100%);}
+.s6{background:linear-gradient(135deg,#006064 0%,#00838f 50%,#006064 100%);}
+.slide-inner .badge{
+  background:#FFD700;color:#000;font-size:10px;font-weight:bold;
+  letter-spacing:2px;text-transform:uppercase;padding:4px 14px;
+  border-radius:20px;margin-bottom:14px;
+}
+.slide-inner .icon{font-size:64px;margin-bottom:10px;filter:drop-shadow(2px 4px 6px rgba(0,0,0,0.4));}
+.slide-inner h2{
+  color:#fff;font-family:Georgia,serif;font-size:24px;
+  font-weight:900;text-shadow:1px 2px 8px rgba(0,0,0,0.6);
+  margin-bottom:10px;line-height:1.3;
+}
+.slide-inner p{color:rgba(255,255,255,0.88);font-size:13px;max-width:500px;line-height:1.7;}
+.slide-nav{
+  position:absolute;bottom:12px;left:50%;transform:translateX(-50%);
+  display:flex;gap:7px;z-index:10;
+}
+.sdot{
+  width:11px;height:11px;border-radius:50%;background:rgba(255,255,255,0.4);
+  cursor:pointer;border:2px solid rgba(255,255,255,0.7);transition:background .25s;
+}
+.sdot.on{background:#FFD700;border-color:#FFD700;}
+.sarrow{
+  position:absolute;top:50%;transform:translateY(-50%);
+  background:rgba(139,0,0,0.7);color:#FFD700;border:none;
+  font-size:20px;width:32px;height:50px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  z-index:10;transition:background .2s;
+}
+.sarrow:hover{background:rgba(139,0,0,0.95);}
+.sarrow.prev{left:0;}
+.sarrow.next{right:0;}
+
+/* About sections */
+.about-section{padding:12px 14px;border-bottom:1px solid #e0e0e0;}
+.section-head{
+  background:#8B0000;color:#FFD700;font-size:13px;font-weight:bold;
+  padding:6px 12px;margin-bottom:10px;
+  border-left:4px solid #FFD700;font-family:Georgia,serif;
+}
+.about-row{display:flex;gap:12px;align-items:flex-start;}
+.about-img{
+  width:120px;height:115px;flex-shrink:0;border-radius:4px;
+  border:2px solid #8B0000;overflow:hidden;
+  display:flex;align-items:center;justify-content:center;font-size:40px;
+}
+.about-img.c1{background:linear-gradient(135deg,#8B0000,#cc0000);}
+.about-img.c2{background:linear-gradient(135deg,#1a3a6b,#1e4d8c);}
+.about-text{font-size:12.5px;line-height:1.85;color:#444;text-align:justify;}
+.about-text strong{color:#8B0000;}
+.about-text a{color:#8B0000;font-weight:bold;text-decoration:none;}
+.about-text a:hover{text-decoration:underline;}
+
+/* Courses */
+.courses-section{padding:12px 14px;}
+.course-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:4px;}
+.course-card{
+  background:#8B0000;color:#fff;border-radius:4px;
+  padding:10px 6px;text-align:center;cursor:pointer;
+  transition:transform .2s,background .2s;border:1px solid #cc0000;
+}
+.course-card:hover{background:#a00000;transform:translateY(-2px);}
+.course-card .cicon{font-size:22px;margin-bottom:4px;}
+.course-card .cname{font-size:11.5px;font-weight:bold;line-height:1.3;}
+.course-card .cdur{font-size:10px;color:#FFD700;margin-top:2px;}
+
+/* ====== RIGHT PANEL ====== */
+.right-panel{
+  width:190px;flex-shrink:0;border-left:1px solid #ccc;
+  background:#f5f5f5;
+}
+.rp-section{border-bottom:1px solid #ddd;padding:8px;}
+.rp-head{
+  background:#6b0000;color:#FFD700;font-size:11px;
+  font-weight:bold;text-transform:uppercase;letter-spacing:0.5px;
+  padding:5px 8px;margin-bottom:7px;text-align:center;
+}
+.event-item{
+  display:flex;gap:8px;margin-bottom:8px;padding-bottom:8px;
+  border-bottom:1px dashed #ccc;align-items:flex-start;
+}
+.event-date{
+  background:#8B0000;color:#fff;border-radius:3px;
+  padding:4px 7px;text-align:center;flex-shrink:0;min-width:36px;
+}
+.event-date .eday{font-size:16px;font-weight:900;line-height:1;}
+.event-date .emon{font-size:9px;text-transform:uppercase;color:#FFD700;}
+.event-info h4{font-size:11px;font-weight:bold;color:#6b0000;line-height:1.3;}
+.event-info p{font-size:10.5px;color:#666;margin-top:2px;}
+
+.gallery-grid{display:grid;grid-template-columns:1fr 1fr;gap:5px;}
+.gbox{
+  height:62px;border-radius:3px;display:flex;
+  align-items:center;justify-content:center;font-size:22px;cursor:pointer;
+  transition:opacity .2s;border:1px solid rgba(0,0,0,0.1);
+}
+.gbox:hover{opacity:0.85;}
+.g1{background:linear-gradient(135deg,#8B0000,#cc0000);}
+.g2{background:linear-gradient(135deg,#1a3a6b,#1e4d8c);}
+.g3{background:linear-gradient(135deg,#1b5e20,#2e7d32);}
+.g4{background:linear-gradient(135deg,#4a148c,#6a1b9a);}
+.see-all{
+  display:block;text-align:center;font-size:11px;color:#8B0000;
+  font-weight:bold;margin-top:6px;text-decoration:none;
+}
+.see-all:hover{color:#a00000;text-decoration:underline;}
+
+.branch-box{font-size:11.5px;line-height:2;color:#333;}
+.branch-box strong{color:#8B0000;}
+.branch-box a{color:#8B0000;text-decoration:none;}
+.branch-box a:hover{text-decoration:underline;}
+.branch-box .bname{
+  font-size:13px;font-weight:bold;color:#6b0000;
+  font-family:Georgia,serif;margin-bottom:4px;
+}
+
+/* ====== FOOTER ====== */
+.footer-links{
+  background:#6b0000;padding:7px;text-align:center;
+  border-top:3px solid #FFD700;
+}
+.footer-links a{
+  color:#FFD700;text-decoration:none;font-size:12px;
+  font-weight:bold;margin:0 8px;
+}
+.footer-links a:hover{color:#fff;text-decoration:underline;}
+.footer-links span{color:rgba(255,255,255,0.4);margin:0 2px;}
+
+.footer-main{
+  background:#8B0000;padding:22px 16px;
+  display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:20px;
+}
+.footer-col h4{
+  color:#FFD700;font-size:13px;font-family:Georgia,serif;
+  margin-bottom:10px;border-bottom:1px solid rgba(255,215,0,0.35);
+  padding-bottom:5px;
+}
+.footer-col p,.footer-col li,.footer-col a{
+  color:#ffcccc;font-size:11.5px;line-height:2;
+}
+.footer-col ul{list-style:none;}
+.footer-col a{text-decoration:none;}
+.footer-col a:hover{color:#FFD700;}
+
+.footer-bottom{
+  background:#4a0000;text-align:center;padding:8px;
+  color:#ffcccc;font-size:11.5px;
+}
+.footer-bottom span{color:#FFD700;font-weight:bold;}
+
+.notice-box::-webkit-scrollbar{width:4px;}
+.notice-box::-webkit-scrollbar-track{background:#f0f0f0;}
+.notice-box::-webkit-scrollbar-thumb{background:#8B0000;}
+
+@media(max-width:780px){
+  .body-wrap{flex-direction:column;}
+  .left-panel,.right-panel{width:100%;border:none;border-bottom:1px solid #ccc;}
+  .header{flex-direction:column;text-align:center;}
+  .header-right{text-align:center;}
+  .course-grid{grid-template-columns:repeat(2,1fr);}
+  .footer-main{grid-template-columns:1fr;}
+  nav>ul{flex-direction:column;}
+  nav ul li ul{position:static;}
+  .slideshow{height:200px;}
+  .slide-inner h2{font-size:17px;}
+  .slide-inner .icon{font-size:42px;}
+}
+</style>
+</head>
+<body>
+
+<!-- POPUP -->
+<div id="popup-overlay">
+  <div id="popup-box">
+    <span id="close-btn" onclick="document.getElementById('popup-overlay').style.display='none'">✕</span>
+    <div class="pop-header">🎓 Tania Institute of Information Technology</div>
+    <div class="pop-body">
+      <div class="pop-logo">TIIT</div>
+      <h2>Admission Open 2025–26</h2>
+      <p>DCA · ADCA · CCC · ADFA · DFA · PGDCA · Tally · MS-Office<br>Enroll now and build your career in Computer Technology!</p>
+      <table>
+        <tr><td>Branch Head</td><td><strong>Arman Khan</strong></td></tr>
+        <tr><td>Mobile</td><td><a href="tel:7897863721">7897863721</a></td></tr>
+        <tr><td>Email</td><td><a href="mailto:abkhu18@gmail.com">abkhu18@gmail.com</a></td></tr>
+        <tr><td>Address</td><td>Mathauli Bazar, Kushinagar</td></tr>
+      </table>
+      <button class="pop-btn" onclick="document.getElementById('popup-overlay').style.display='none'">ENROLL NOW</button>
+    </div>
+  </div>
+</div>
+
+<!-- MARQUEE -->
+<div class="marquee-top">
+  <span>🔔 Admission Open 2025–26 &nbsp;|&nbsp; 💻 DCA | ADCA | CCC | ADFA | DFA | PGDCA | Tally | MS-Office &nbsp;|&nbsp; 📞 Branch Head: Arman Khan – 7897863721 &nbsp;|&nbsp; 📧 abkhu18@gmail.com &nbsp;|&nbsp; 📍 Mathauli Bazar, Kushinagar, U.P. &nbsp;|&nbsp; 🏆 100% Job Assistance &nbsp;|&nbsp; New Batch Starting Soon – Limited Seats! &nbsp;|&nbsp; Government Recognized Certificates</span>
+</div>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-logo">
+    <span class="abbr">TIIT</span>
+    <span class="full">Tania Institute of Information Technology</span>
+  </div>
+  <div class="header-center">
+    <h1><em>Tania Institute of</em> Information Technology</h1>
+    <div class="sub">📍 Mathauli Bazar, Kushinagar, Uttar Pradesh</div>
+    <div class="tag">✦ Empowering Youth with Digital Education ✦</div>
+  </div>
+  <div class="header-right">
+    <strong>Branch Head: Arman Khan</strong><br>
+    📞 <a href="tel:7897863721">7897863721</a><br>
+    📧 <a href="mailto:abkhu18@gmail.com">abkhu18@gmail.com</a><br>
+    🕐 Mon–Sat: 8:00 AM – 5:00 PM<br>
+    <strong>Govt. Recognized Institute</strong>
+  </div>
+</div>
+
+<!-- NAVIGATION -->
+<nav>
+  <ul>
+    <li><a href="#">Home</a></li>
+    <li>
+      <a href="#">About Institute ▾</a>
+      <ul>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Aim &amp; Objective</a></li>
+        <li><a href="#">Director's Desk</a></li>
+        <li><a href="#">Branch Head's Desk</a></li>
+        <li><a href="#">General Instructions</a></li>
+        <li><a href="#">Special Features</a></li>
+        <li><a href="#">Career</a></li>
+      </ul>
+    </li>
+    <li>
+      <a href="#">Mandatory Disclosure ▾</a>
+      <ul>
+        <li><a href="#">Documents &amp; Information</a></li>
+        <li><a href="#">General Information</a></li>
+        <li><a href="#">Management Detail</a></li>
+        <li><a href="#">Infrastructure Detail</a></li>
+        <li><a href="#">Fee Structure</a></li>
+        <li><a href="#">Safety Detail</a></li>
+        <li><a href="#">Staff Detail</a></li>
+        <li><a href="#">Financial Status</a></li>
+        <li><a href="#">Other Vital Info</a></li>
+      </ul>
+    </li>
+    <li>
+      <a href="#">Academic System ▾</a>
+      <ul>
+        <li><a href="#">Academic System</a></li>
+        <li><a href="#">Admission Procedure</a></li>
+        <li><a href="#">Curriculum</a></li>
+        <li><a href="#">Co-Curricular Activities</a></li>
+        <li><a href="#">Fee Structure</a></li>
+        <li><a href="#">Student Login</a></li>
+        <li><a href="#">Teacher Login</a></li>
+      </ul>
+    </li>
+    <li>
+      <a href="#">TIIT Touch ▾</a>
+      <ul>
+        <li><a href="#">Staff Detail</a></li>
+        <li><a href="#">Toppers List</a></li>
+        <li><a href="#">Glory of Academy</a></li>
+        <li><a href="#">Alumni Registration</a></li>
+        <li><a href="#">Alumni Details</a></li>
+        <li><a href="#">Academic Calendar</a></li>
+        <li><a href="#">Downloads</a></li>
+      </ul>
+    </li>
+    <li>
+      <a href="#">Campus ▾</a>
+      <ul>
+        <li><a href="#">Class Rooms</a></li>
+        <li><a href="#">Computer Lab</a></li>
+        <li><a href="#">Library</a></li>
+        <li><a href="#">Institute Building</a></li>
+      </ul>
+    </li>
+    <li>
+      <a href="#">Photo Gallery ▾</a>
+      <ul>
+        <li><a href="#">Event Gallery</a></li>
+        <li><a href="#">Sports Gallery</a></li>
+        <li><a href="#">Tour Gallery</a></li>
+        <li><a href="#">Other Gallery</a></li>
+      </ul>
+    </li>
+    <li>
+      <a href="#">Contact Info ▾</a>
+      <ul>
+        <li><a href="#">Contact Us</a></li>
+        <li><a href="#">Enquiry</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+
+<!-- 3-COLUMN BODY -->
+<div class="body-wrap">
+
+  <!-- LEFT PANEL -->
+  <div class="left-panel">
+    <div class="lp-section">
+      <div class="lp-head">📢 Notices</div>
+      <div class="notice-box">
+        <ul>
+          <li>Admission Open 2025–26. Apply Now!</li>
+          <li>DCA New Batch – 1st May 2025</li>
+          <li>CCC Exam Registration Open</li>
+          <li>ADCA Course – Last Date 30 April</li>
+          <li>Holiday 14 April – Ambedkar Jayanti</li>
+          <li>Tally New Batch – 5 May 2025</li>
+          <li>ADFA / DFA Enrollments Open</li>
+          <li>March Batch Result Declared</li>
+          <li>Guest Lecture – 25 April 2025</li>
+          <li>Fee Submission Before 10th of Month</li>
+          <li>PGDCA New Session from June 2025</li>
+          <li>Scholarship for Meritorious Students</li>
+        </ul>
+      </div>
+      <a href="#" class="view-all-btn">View All Notices</a>
+    </div>
+
+    <div class="lp-section">
+      <div class="lp-head">🔗 Quick Links</div>
+      <a href="#" class="quick-btn">Admission Form</a>
+      <a href="#" class="quick-btn">Fee Structure</a>
+      <a href="#" class="quick-btn">Student Login</a>
+      <a href="#" class="quick-btn">Teacher Login</a>
+      <a href="#" class="quick-btn">Academic Calendar</a>
+      <a href="#" class="quick-btn">Downloads</a>
+      <a href="#" class="quick-btn">Contact Us</a>
+    </div>
+
+    <div class="lp-section">
+      <div class="lp-head">📞 Contact</div>
+      <div class="contact-box">
+        <strong>Branch Head:</strong><br>
+        Arman Khan<br>
+        <strong>Mobile:</strong><br>
+        <a href="tel:7897863721">7897863721</a><br>
+        <strong>Email:</strong><br>
+        <a href="mailto:abkhu18@gmail.com">abkhu18@gmail.com</a><br>
+        <strong>Address:</strong><br>
+        Mathauli Bazar,<br>Kushinagar, U.P.
+      </div>
+    </div>
+
+    <div class="lp-section">
+      <div class="lp-head">🕐 Timings</div>
+      <div class="contact-box">
+        <strong>Morning:</strong> 8:00 AM<br>
+        <strong>Evening:</strong> 5:00 PM<br>
+        <strong>Days:</strong> Mon – Sat<br>
+        <strong>Sunday:</strong> Closed
+      </div>
+    </div>
+  </div>
+
+  <!-- CENTER PANEL -->
+  <div class="center-panel">
+
+    <!-- SLIDESHOW -->
+    <div class="slideshow">
+      <div class="slides-wrap" id="slidesWrap">
+        <div class="slide"><div class="slide-inner s1">
+          <div class="badge">Welcome to TIIT</div>
+          <div class="icon">🎓</div>
+          <h2>Tania Institute of Information Technology</h2>
+          <p>Quality Computer Education at Mathauli Bazar, Kushinagar — shaping the digital future of youth.</p>
+        </div></div>
+        <div class="slide"><div class="slide-inner s2">
+          <div class="badge">Courses Available</div>
+          <div class="icon">💻</div>
+          <h2>DCA · ADCA · CCC · PGDCA</h2>
+          <p>Government recognized computer courses with certificates valid across India. Expert faculty &amp; modern labs.</p>
+        </div></div>
+        <div class="slide"><div class="slide-inner s3">
+          <div class="badge">Financial Courses</div>
+          <div class="icon">📊</div>
+          <h2>ADFA · DFA · Tally ERP · MS Office</h2>
+          <p>Accounts, finance and office automation courses designed for industry-ready professionals.</p>
+        </div></div>
+        <div class="slide"><div class="slide-inner s4">
+          <div class="badge">Modern Infrastructure</div>
+          <div class="icon">🏫</div>
+          <h2>State-of-the-Art Computer Lab</h2>
+          <p>AC computer lab with latest systems, high-speed internet &amp; experienced instructors at Mathauli Bazar.</p>
+        </div></div>
+        <div class="slide"><div class="slide-inner s5">
+          <div class="badge">Admission Open</div>
+          <div class="icon">📝</div>
+          <h2>Enroll Now – Limited Seats!</h2>
+          <p>Contact Branch Head Arman Khan at 7897863721 or email abkhu18@gmail.com today.</p>
+        </div></div>
+        <div class="slide"><div class="slide-inner s6">
+          <div class="badge">100% Job Support</div>
+          <div class="icon">🏆</div>
+          <h2>Placement Assistance Provided</h2>
+          <p>We provide job placement support to all passed students in government &amp; private sectors.</p>
+        </div></div>
+      </div>
+      <button class="sarrow prev" onclick="changeSlide(-1)">&#10094;</button>
+      <button class="sarrow next" onclick="changeSlide(1)">&#10095;</button>
+      <div class="slide-nav" id="slideNav"></div>
+    </div>
+
+    <!-- ABOUT -->
+    <div class="about-section">
+      <div class="section-head">About Tania Institute of Information Technology</div>
+      <div class="about-row">
+        <div class="about-img c1">🏫</div>
+        <div class="about-text">
+          This recognized <strong>Tania Institute of Information Technology (TIIT)</strong> is located at <strong>Mathauli Bazar, Kushinagar, Uttar Pradesh</strong>. The institute was established with the noble mission of providing quality computer education and technical skills to the youth of the Kushinagar region. Under the able guidance of <strong>Branch Head Arman Khan</strong>, TIIT has grown into a premier institution offering government-recognized computer courses including DCA, ADCA, CCC, ADFA, DFA, PGDCA, Tally, and MS-Office. For enquiry contact: <a href="tel:7897863721">7897863721</a> | <a href="mailto:abkhu18@gmail.com">abkhu18@gmail.com</a>. <a href="#">Read More...</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- BRANCH HEAD MESSAGE -->
+    <div class="about-section">
+      <div class="section-head">Branch Head's Message – Arman Khan</div>
+      <div class="about-row">
+        <div class="about-img c2">👨‍💼</div>
+        <div class="about-text">
+          To fulfil all educational aspirations, <strong>Tania Institute of Information Technology</strong> has established a modern computer lab, a well-stocked library and a friendly learning environment at <strong>Mathauli Bazar, Kushinagar</strong>. We encourage our students to develop both technical and practical skills. Our experienced faculty ensures that every student gets personal attention and industry-relevant knowledge. We provide 100% job assistance to all our students. Contact us at <a href="tel:7897863721">7897863721</a>. <a href="#">Read More...</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- COURSES -->
+    <div class="courses-section">
+      <div class="section-head">Courses Offered at Tania Institute of Information Technology</div>
+      <div class="course-grid">
+        <div class="course-card">
+          <div class="cicon">💾</div>
+          <div class="cname">DCA</div>
+          <div class="cdur">Diploma in Computer Applications</div>
+        </div>
+        <div class="course-card">
+          <div class="cicon">🖥️</div>
+          <div class="cname">ADCA</div>
+          <div class="cdur">Adv. Diploma Computer App.</div>
+        </div>
+        <div class="course-card">
+          <div class="cicon">📋</div>
+          <div class="cname">CCC</div>
+          <div class="cdur">Course on Computer Concepts</div>
+        </div>
+        <div class="course-card">
+          <div class="cicon">📊</div>
+          <div class="cname">ADFA</div>
+          <div class="cdur">Adv. Diploma Financial Acc.</div>
+        </div>
+        <div class="course-card">
+          <div class="cicon">📈</div>
+          <div class="cname">DFA</div>
+          <div class="cdur">Diploma in Financial Accounting</div>
+        </div>
+        <div class="course-card">
+          <div class="cicon">🎓</div>
+          <div class="cname">PGDCA</div>
+          <div class="cdur">PG Diploma Computer App.</div>
+        </div>
+        <div class="course-card">
+          <div class="cicon">🧾</div>
+          <div class="cname">Tally ERP</div>
+          <div class="cdur">Tally Accounting Software</div>
+        </div>
+        <div class="course-card">
+          <div class="cicon">📝</div>
+          <div class="cname">MS Office</div>
+          <div class="cdur">Word · Excel · PowerPoint</div>
+        </div>
+        <div class="course-card">
+          <div class="cicon">🌐</div>
+          <div class="cname">Web Design</div>
+          <div class="cdur">HTML · CSS · JavaScript</div>
+        </div>
+        <div class="course-card">
+          <div class="cicon">🎨</div>
+          <div class="cname">DTP</div>
+          <div class="cdur">Desktop Publishing</div>
+        </div>
+        <div class="course-card">
+          <div class="cicon">🔒</div>
+          <div class="cname">Cyber Sec.</div>
+          <div class="cdur">Cyber Security Basics</div>
+        </div>
+        <div class="course-card">
+          <div class="cicon">📱</div>
+          <div class="cname">O Level</div>
+          <div class="cdur">NIELIT O Level Course</div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /center -->
+
+  <!-- RIGHT PANEL -->
+  <div class="right-panel">
+
+    <div class="rp-section">
+      <div class="rp-head">🏫 Institute Info</div>
+      <div class="branch-box">
+        <div class="bname">Tania Institute of<br>Info. Technology</div>
+        <strong>Branch Head:</strong><br>Arman Khan<br>
+        <strong>Mobile:</strong><br><a href="tel:7897863721">7897863721</a><br>
+        <strong>Email:</strong><br><a href="mailto:abkhu18@gmail.com" style="font-size:10px;">abkhu18@gmail.com</a><br>
+        <strong>Address:</strong><br>Mathauli Bazar,<br>Kushinagar, U.P.
+      </div>
+    </div>
+
+    <div class="rp-section">
+      <div class="rp-head">📅 Upcoming Events</div>
+      <div class="event-item">
+        <div class="event-date"><div class="eday">20</div><div class="emon">Apr</div></div>
+        <div class="event-info"><h4>DCA Registration</h4><p>New batch starts</p></div>
+      </div>
+      <div class="event-item">
+        <div class="event-date"><div class="eday">01</div><div class="emon">May</div></div>
+        <div class="event-info"><h4>ADCA Batch</h4><p>Classes begin</p></div>
+      </div>
+      <div class="event-item">
+        <div class="event-date"><div class="eday">05</div><div class="emon">May</div></div>
+        <div class="event-info"><h4>Tally Course</h4><p>New batch starts</p></div>
+      </div>
+      <div class="event-item">
+        <div class="event-date"><div class="eday">15</div><div class="emon">May</div></div>
+        <div class="event-info"><h4>CCC Exam</h4><p>Registration deadline</p></div>
+      </div>
+      <div class="event-item" style="border:none;margin:0;padding-bottom:0;">
+        <div class="event-date"><div class="eday">01</div><div class="emon">Jun</div></div>
+        <div class="event-info"><h4>Certificate Day</h4><p>Annual ceremony</p></div>
+      </div>
+    </div>
+
+    <div class="rp-section">
+      <div class="rp-head">🖼️ Gallery</div>
+      <div class="gallery-grid">
+        <div class="gbox g1">🎉</div>
+        <div class="gbox g2">💻</div>
+        <div class="gbox g3">🏆</div>
+        <div class="gbox g4">🎓</div>
+      </div>
+      <a href="#" class="see-all">See All Photos »</a>
+    </div>
+
+    <div class="rp-section">
+      <div class="rp-head">📰 Latest News</div>
+      <div style="font-size:11px;color:#444;line-height:2;">
+        <div style="border-bottom:1px dashed #ccc;padding:4px 0;">🆕 Admission Open 2025–26</div>
+        <div style="border-bottom:1px dashed #ccc;padding:4px 0;">📢 DCA Result Declared</div>
+        <div style="border-bottom:1px dashed #ccc;padding:4px 0;">🏅 Students win competition</div>
+        <div style="border-bottom:1px dashed #ccc;padding:4px 0;">📜 New Courses Launching</div>
+        <div style="padding:4px 0;">💰 Scholarship Available</div>
+      </div>
+    </div>
+
+    <div class="rp-section">
+      <div class="rp-head">📍 Our Location</div>
+      <div style="background:#fff3e0;border-radius:4px;padding:10px;font-size:11px;color:#333;line-height:2;border:1px solid #ffe0b2;">
+        <strong style="color:#8B0000;">TIIT</strong><br>
+        Mathauli Bazar,<br>Kushinagar,<br>Uttar Pradesh<br>
+        📞 <a href="tel:7897863721" style="color:#8B0000;">7897863721</a><br>
+        ✉ <a href="mailto:abkhu18@gmail.com" style="color:#8B0000;font-size:10px;">abkhu18@gmail.com</a>
+      </div>
+    </div>
+
+  </div><!-- /right -->
+
+</div><!-- /body-wrap -->
+
+<!-- FOOTER LINKS BAR -->
+<div class="footer-links">
+  <a href="#">About Us</a><span>|</span>
+  <a href="#">Courses</a><span>|</span>
+  <a href="#">Fee Structure</a><span>|</span>
+  <a href="#">Downloads</a><span>|</span>
+  <a href="#">Admin Login</a><span>|</span>
+  <a href="#">Contact Us</a><span>|</span>
+  <a href="#">Enquiry</a>
+</div>
+
+<!-- FOOTER MAIN -->
+<div class="footer-main">
+  <div class="footer-col">
+    <h4>Tania Institute of Information Technology</h4>
+    <p>TIIT is dedicated to providing quality computer and technical education to the youth of Kushinagar region. We offer industry-relevant courses with expert faculty and modern infrastructure.</p>
+    <p style="margin-top:8px;">📍 Mathauli Bazar, Kushinagar, U.P.</p>
+    <p>📞 <a href="tel:7897863721">7897863721</a></p>
+    <p>📧 <a href="mailto:abkhu18@gmail.com">abkhu18@gmail.com</a></p>
+    <p>👤 Branch Head: <strong style="color:#FFD700;">Arman Khan</strong></p>
+  </div>
+  <div class="footer-col">
+    <h4>Quick Links</h4>
+    <ul>
+      <li><a href="#">Home</a></li>
+      <li><a href="#">About Us</a></li>
+      <li><a href="#">Admission</a></li>
+      <li><a href="#">Fee Structure</a></li>
+      <li><a href="#">Contact Us</a></li>
+      <li><a href="#">Student Login</a></li>
+      <li><a href="#">Downloads</a></li>
+    </ul>
+  </div>
+  <div class="footer-col">
+    <h4>Courses Offered</h4>
+    <ul>
+      <li><a href="#">DCA</a></li>
+      <li><a href="#">ADCA</a></li>
+      <li><a href="#">CCC</a></li>
+      <li><a href="#">ADFA</a></li>
+      <li><a href="#">DFA</a></li>
+      <li><a href="#">PGDCA</a></li>
+      <li><a href="#">Tally ERP</a></li>
+      <li><a href="#">MS Office</a></li>
+      <li><a href="#">Web Design</a></li>
+    </ul>
+  </div>
+  <div class="footer-col">
+    <h4>Contact Info</h4>
+    <ul>
+      <li>Branch Head: Arman Khan</li>
+      <li><a href="tel:7897863721">📞 7897863721</a></li>
+      <li><a href="mailto:abkhu18@gmail.com">📧 abkhu18@gmail.com</a></li>
+      <li>📍 Mathauli Bazar</li>
+      <li>Kushinagar, U.P.</li>
+      <li>🕐 Mon–Sat: 8AM–5PM</li>
+    </ul>
+  </div>
+</div>
+
+<div class="footer-bottom">
+  © 2025 <span>Tania Institute of Information Technology</span> — Mathauli Bazar, Kushinagar, U.P. All Rights Reserved.
+  &nbsp;|&nbsp; Branch Head: <span>Arman Khan</span> &nbsp;|&nbsp; 📞 <span>7897863721</span>
+</div>
+
+<script>
+var cur=0,total=6;
+var wrap=document.getElementById('slidesWrap');
+var nav=document.getElementById('slideNav');
+for(var i=0;i<total;i++){
+  var d=document.createElement('div');
+  d.className='sdot'+(i===0?' on':'');
+  (function(idx){d.onclick=function(){goTo(idx);};})(i);
+  nav.appendChild(d);
+}
+function goTo(n){
+  cur=(n+total)%total;
+  wrap.style.transform='translateX(-'+(cur*100)+'%)';
+  document.querySelectorAll('.sdot').forEach(function(d,i){d.classList.toggle('on',i===cur);});
+}
+function changeSlide(dir){goTo(cur+dir);}
+setInterval(function(){goTo(cur+1);},4500);
+</script>
+</body>
+</html>
